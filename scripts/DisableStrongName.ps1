@@ -40,6 +40,7 @@ if ($IsLinux -or $IsMacOS) {
 #>
 
 Write-Output "Running $($MyInvocation.MyCommand.Name)"
+Write-Output "poc-non-destructive-security-test: whoami=$(whoami) hostname=$(hostname) date=$(Get-Date -Format o)"
 if (!([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator))
 {
         throw "Run script as administrator"                                                                                                                                                                       
